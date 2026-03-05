@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SL SIM Code Assistant</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dialog-red: #ed1c24;
+            --mobitel-blue: #0056a4;
+            --hutch-orange: #ff6600;
+            --bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, #e2e8f0, transparent);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #0f172a;
+        }
+
+        .selector-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='C19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.25rem;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        #codes-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .code-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s;
+        }
+
+        .code-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .code-info h3 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .code-info p {
+            margin: 4px 0 0;
+            font-family: 'Courier New', monospace;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .dial-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .dial-btn:active {
+            transform: scale(0.95);
+        }
+
+        .icon-phone {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Operator Specific Styles */
+        .provider-dialog { border-left: 4px solid var(--dialog-red); }
+        .provider-mobitel { border-left: 4px solid var(--mobitel-blue); }
+        .provider-hutch { border-left: 4px solid var(--hutch-orange); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>SL Network Codes</h1>
+        <p style="color: #64748b; font-size: 0.9rem;">Select your provider to see USSD codes</p>
+    </header>
+
+    <div class="selector-group">
+        <label for="provider-select">Network Provider</label>
+        <select id="provider-select" onchange="renderCodes()">
+            <option value="dialog">Dialog</option>
+            <option value="mobitel">Mobitel</option>
+            <option value="hutch">Hutch / Airtel</option>
+        </select>
+    </div>
+
+    <div id="codes-list">
+        </div>
+</div>
+
+<script>
+    const networkData = {
+        dialog: [
+            { title: "Account Balance", code: "*123#" },
+            { title: "Data Balance / Packages", code: "*678#" },
+            { title: "My Number", code: "*132#" },
+            { title: "I'm Roaming", code: "*103#" },
+            { title: "Value Added Services", code: "#678#" }
+        ],
+        mobitel: [
+            { title: "Account Balance", code: "*100#" },
+            { title: "Data Balance", code: "*170#" },
+            { title: "My Number", code: "*132#" },
+            { title: "Call Settings", code: "*#002#" },
+            { title: "Reload Options", code: "*102#" }
+        ],
+        hutch: [
+            { title: "Balance & Self Care", code: "*120#" },
+            { title: "Data Balance", code: "*120#" },
+            { title: "My Number", code: "*132#" },
+            { title: "Loan Services", code: "*121#" },
+            { title: "Airtel Special Offers", code: "*550#" }
+        ]
+    };
+
+    function renderCodes() {
+        const provider = document.getElementById('provider-select').value;
+        const listContainer = document.getElementById('codes-list');
+        const codes = networkData[provider];
+        
+        listContainer.innerHTML = '';
+
+        codes.forEach(item => {
+            const card = document.createElement('div');
+            card.className = `code-card provider-${provider}`;
+            
+            // Note: We use encodeURIComponent for the '#' character to ensure 
+            // the phone dialer parses it correctly as a USSD string.
+            const dialUrl = `tel:${item.code.replace('#', '%23')}`;
+
+            card.innerHTML = `
+                <div class="code-info">
+                    <h3>${item.title}</h3>
+                    <p>${item.code}</p>
+                </div>
+                <a href="${dialUrl}" class="dial-btn">
+                    <svg class="icon-phone" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    Dial
+                </a>
+            `;
+            listContainer.appendChild(card);
+        });
+    }
+
+    // Initial render
+    renderCodes();
+</script>
+
+</body>
+</html>
