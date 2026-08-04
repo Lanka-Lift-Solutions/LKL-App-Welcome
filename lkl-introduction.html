@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanka Lift</title>
+    
+    <!-- Google Fonts Integration -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Sinhala:wght@400;600;700;900&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Custom Branding Colors */
+            --primary-bg: #f4f6fb;
+            --accent-color: #020d47; /* Deep Navy Blue */
+            --secondary-color: #8e163c; /* Maroon Color */
+            --white: #FFFFFF;
+            --text-dark: #222;
+            --shadow: 0 10px 30px rgba(2, 13, 71, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* Font Assignments Default (Sinhala) */
+        body { 
+            font-family: 'Noto Serif Sinhala', serif; 
+            background-color: var(--primary-bg); 
+            color: var(--text-dark); 
+            line-height: 1.4; 
+        }
+
+        /* Language-Specific Font Handling */
+        body.lang-en { font-family: 'Inter', sans-serif; }
+        body.lang-en h1, 
+        body.lang-en h2, 
+        body.lang-en h3, 
+        body.lang-en h4,
+        body.lang-en .hero-title, 
+        body.lang-en .plan-headline, 
+        body.lang-en .tab-btn,
+        body.lang-en .feature-header {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Language Switcher */
+        .lang-switcher { position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; gap: 8px; background: rgba(255, 255, 255, 0.95); padding: 7px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid rgba(2, 13, 71, 0.1); }
+        .lang-btn { padding: 8px 18px; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; font-family: 'Roboto', sans-serif; transition: 0.3s; background: transparent; color: var(--accent-color); font-size: 0.9rem; }
+        .lang-btn.active { background: var(--accent-color); color: var(--white); }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 15px; }
+        
+        header { text-align: center; padding: 80px 20px 20px; }
+        .hero-title { color: var(--accent-color); font-size: 2.6rem; margin-bottom: 15px; font-weight: 700; }
+        .hero-desc { font-size: 1.05rem; max-width: 750px; margin: 0 auto; color: #444; }
+
+        /* Features Container Styling */
+        .features-box { background: var(--white); border-radius: 25px; box-shadow: var(--shadow); padding: 30px; margin-bottom: 30px; border: 1px solid rgba(2, 13, 71, 0.05); }
+        
+        .plan-headline { display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: bold; padding: 12px 20px; border-radius: 15px; margin: 10px 0 25px 0; background: var(--accent-color); color: var(--white); box-shadow: 0 4px 15px rgba(2, 13, 71, 0.2); }
+        
+        .feature-group { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed rgba(2, 13, 71, 0.1); }
+        .feature-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
+        .feature-header { display: flex; align-items: center; gap: 12px; color: var(--secondary-color); font-size: 1.15rem; margin-bottom: 12px; font-weight: 700; }
+        .feature-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+        .feature-list li { position: relative; padding-left: 28px; font-size: 0.95rem; font-weight: 500;}
+        .feature-list li::before { content: "✅"; position: absolute; left: 0; font-size: 0.9rem;}
+
+        .pro-highlight-box { background: rgba(142, 22, 60, 0.05); padding: 18px; border-radius: 12px; border: 2px dashed var(--secondary-color); margin-top: 25px; text-align: center; font-size: 1rem; font-weight: bold; color: var(--secondary-color); line-height: 1.5;}
+
+        /* Tabs Container for Pricing */
+        .tabs-container { background: var(--white); border-radius: 25px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 40px; border: 1px solid rgba(2, 13, 71, 0.05); }
+        .tab-headers { display: flex; padding: 6px; background: #eef1f6; gap: 8px; }
+        .tab-btn { flex: 1; padding: 12px; border: none; border-radius: 20px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 1.1rem; transition: 0.3s ease; background: transparent; color: #666; }
+        .tab-btn.active { background: var(--accent-color); color: var(--white); box-shadow: 0 4px 10px rgba(0,0,0,0.1); transform: translateY(-1px); }
+        
+        .tab-content { display: none; padding: 30px; animation: slideUp 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Pricing Grid */
+        .price-title-box { display: flex; align-items: center; gap: 15px; font-size: 1.25rem; font-weight: 700; color: var(--accent-color); margin-bottom: 15px; border-bottom: 2px solid var(--primary-bg); padding-bottom: 10px; }
+        .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; margin-bottom: 20px;}
+        .price-card { background: #fafbfc; padding: 18px; border-radius: 15px; border: 1px solid rgba(2, 13, 71, 0.1); transition: 0.3s ease;}
+        .price-card:hover { border-color: var(--secondary-color); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(142, 22, 60, 0.08);}
+        .price-card h4 { color: var(--accent-color); margin-bottom: 12px; font-size: 1rem; border-bottom: 1px solid #eaeaea; padding-bottom: 8px;}
+        .price-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e0e0e0; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500; color: #444;}
+        .price-row:last-child { border-bottom: none; }
+        .price-row span:last-child { color: var(--secondary-color); font-weight: 600; }
+
+        .info-box { margin-top: 20px; font-size: 0.95rem; color: #555; border-left: 4px solid var(--secondary-color); padding-left: 15px; background: rgba(142, 22, 60, 0.03); padding: 15px; border-radius: 0 10px 10px 0;}
+
+        /* Footer */
+        .custom-footer { text-align: center; padding: 40px 20px; background: transparent; color: var(--text-dark); margin-bottom: 4rem; }
+        .footer-brand { font-size: 1.5rem; color: var(--accent-color); margin-bottom: 5px; font-weight: 900;}
+        .footer-sub { font-size: 1.1rem; color: var(--secondary-color); font-weight: bold; margin-bottom: 15px; font-style: italic; }
+        .footer-copy { font-size: 0.9rem; color: #777; font-family: 'Inter', sans-serif;}
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 2rem; }
+            .tab-btn { font-size: 1rem; padding: 10px;}
+            .lang-switcher { top: 10px; right: 10px; padding: 5px;}
+            .features-box, .tab-content { padding: 20px; }
+            .plan-headline { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLanguage('si')" id="btn-si">සිං</button>
+        <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">Eng</button>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1 class="hero-title" data-key="main-title"></h1>
+            <p class="hero-desc" data-key="hero-desc">
+                එදිනෙදා ජීවිතයේදී වැදගත් වන හා ඵලදායීව ජීවිතය ගත කිරීමට උපකාරී වන මෙවලම් හා පහසුකම් එකම තැනකින් ලබාගත හැකිවන පරිදි මෙම Lanka Lift ඇප් එක නිර්මාණය වී තිබෙනවා.
+            </p>
+            <p class="hero-desc" style="margin-top: 15px; font-weight: 600; color: var(--secondary-color);" data-key="free-note">
+                Daily Essentials කාණ්ඩය සම්පූර්ණයෙන්ම නොමිලේ භාවිතා කළ හැකි අතර මෙහි සම්පූර්ණ සේවාව (Lanka Lift Pro) සක්‍රීය කළ යුතු වේ.
+            </p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- App Features Section -->
+        <div class="features-box">
+            <div class="plan-headline">
+                <span data-key="features-headline">Lanka Lift විශේෂාංග</span>
+            </div>
+
+            <!-- Group 1 -->
+            <div class="feature-group">
+                <div class="feature-header">
+                    <span data-key="feat-cat-1">Daily Essentials</span>
+                </div>
+                <ul class="feature-list">
+                    <li data-key="f1-1">දින දර්ශනය (නිවාඩු දින හා වැදගත් දින ඇතුළත් වේ.)</li>
+                    <li data-key="f1-2">පුවත්පත්</li>
+                    <li data-key="f1-3">කාලගුණ තොරතුරු</li>
+                    <li data-key="f1-4">රාහු කාලය</li>
+                    <li data-key="f1-5">ලොතරැයි ප්‍රතිඵල</li>
+                    <li data-key="f1-6">සිංහල Unicode පරිවර්තකය</li>
+                </ul>
+            </div>
+
+            <!-- Group 2 -->
+            <div class="feature-group">
+                <div class="feature-header">
+                    <span data-key="feat-cat-2">Mobile & Internet</span>
+                </div>
+                <ul class="feature-list">
+                    <li data-key="f2-1">ඩේටා පැකේජ</li>
+                    <li data-key="f2-2">සිම් කෝඩ්</li>
+                    <li data-key="f2-3">අන්තර්ජාල වේග පරීක්ෂකය</li>
+                </ul>
+            </div>
+
+            <!-- Group 3 -->
+            <div class="feature-group">
+                <div class="feature-header">
+                    <span data-key="feat-cat-3">Entertainment</span>
+                </div>
+                <ul class="feature-list">
+                    <li data-key="f3-1">සජීවී රූපවාහීනී නාලිකා</li>
+                    <li data-key="f3-2">සජීවි රේඩියෝ නාලිකා</li>
+                </ul>
+            </div>
+
+            <div class="pro-highlight-box">
+                <span data-key="pro-highlight">මෙම Lanka Lift ඇප් එක භාවිතා කරන ඔබට වෙළෙඳ දැන්වීම් වලින් තොරව මෙම යෙදවුම භාවිතා කළ හැකි වේ. ඔබට එදිනෙදා වැදගත් වන තවත් පහසුකම් රැසක් ඉදිරියේ දී මේ සඳහා අන්තර්ගත කීරීමට බලාපොරොත්තු වේ.</span>
+            </div>
+        </div>
+
+        <!-- Pricing Section with Tabs -->
+        <div class="tabs-container">
+            <div class="tab-headers">
+                <button class="tab-btn active" onclick="openTab(event, 'pricing-prepaid')" data-key="tab-prepaid">
+                    පෙර ගෙවුම් සේවා (Prepaid)
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'pricing-postpaid')" data-key="tab-postpaid">
+                    පසු ගෙවුම් සේවා (Postpaid)
+                </button>
+            </div>
+
+            <!-- Prepaid Content -->
+            <div id="pricing-prepaid" class="tab-content active">
+                <div class="price-title-box">
+                    <span data-key="price-title-pre">Lanka Lift Pro - පෙර ගෙවුම් සේවා</span>
+                </div>
+                <p data-key="price-desc">Lanka Lift සම්පූර්ණ සේවාව ලබා ගැනීම සඳහා පහත පරිදි Subscription සේවාව සක්‍රීය කළ යුතු වේ.</p>
+                
+                <div class="price-grid">
+                    <div class="price-card">
+                        <h4>Dialog</h4>
+                        <div class="price-row"><span data-key="fee-label">ගාස්තුව</span> <span>Rs. 6/- + tax / day</span></div>
+                    </div>
+                    <div class="price-card">
+                        <h4>Mobitel</h4>
+                        <div class="price-row"><span data-key="fee-label">ගාස්තුව</span> <span>Rs. 6/- + tax / day</span></div>
+                    </div>
+                    <div class="price-card">
+                        <h4>Hutch</h4>
+                        <div class="price-row"><span data-key="fee-label">ගාස්තුව</span> <span>Rs. 7/- + tax / day</span></div>
+                    </div>
+                </div>
+                
+                <p style="font-weight: 600;" data-key="auto-renew">මින් ඕනෑම ආකාරයක් ඔස්සේ සේවාව සක්‍රීය කළ හැකි අතර දායක මුදල් ස්වයංක්‍රීයව නැවත අලුත් වේ.</p>
+
+                <div class="info-box">
+                    <span data-key="unsub-info">මෙම Susbscription සේවාවෙන් ඉවත් වීමට අවශ්‍ය නම් ඇප් එකේ My account වෙත පිවිස Unsubscribe කර හෝ STOP LKL ලෙස සඳහන් කර 87757ට කෙටි පණිවිඩයක් එවීමෙන් පහසුවෙන්ම සේවාව අක්‍රීය කිරීමේ හැකියාව ඇත.</span>
+                </div>
+            </div>
+
+            <!-- Postpaid Content -->
+            <div id="pricing-postpaid" class="tab-content">
+                <div class="price-title-box">
+                    <span data-key="price-title-post">Lanka Lift Pro - පසු ගෙවුම් සේවා</span>
+                </div>
+                <p data-key="price-desc">Lanka Lift සම්පූර්ණ සේවාව ලබා ගැනීම සඳහා පහත පරිදි Subscription සේවාව සක්‍රීය කළ යුතු වේ.</p>
+                
+                <div class="price-grid">
+                    <div class="price-card">
+                        <h4>Dialog</h4>
+                        <div class="price-row"><span data-key="fee-label">ගාස්තුව</span> <span>Rs. 180/- + tax / month</span></div>
+                    </div>
+                    <div class="price-card">
+                        <h4>Mobitel</h4>
+                        <div class="price-row"><span data-key="fee-label">ගාස්තුව</span> <span>Rs. 180/- + tax / month</span></div>
+                    </div>
+                </div>
+                
+                <p style="font-weight: 600;" data-key="auto-renew">මින් ඕනෑම ආකාරයක් ඔස්සේ සේවාව සක්‍රීය කළ හැකි අතර දායක මුදල් ස්වයංක්‍රීයව නැවත අලුත් වේ.</p>
+
+                <div class="info-box">
+                    <span data-key="unsub-info">මෙම Susbscription සේවාවෙන් ඉවත් වීමට අවශ්‍ය නම් ඇප් එකේ My account වෙත පිවිස Unsubscribe කර හෝ STOP LKL ලෙස සඳහන් කර 87757ට කෙටි පණිවිඩයක් එවීමෙන් පහසුවෙන්ම සේවාව අක්‍රීය කිරීමේ හැකියාව ඇත.</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="custom-footer">
+        <div class="container">
+            <h2 class="footer-brand" data-key="brand-name">Lanka Lift</h2>
+            <p class="footer-sub" data-key="brand-sub">Lift Your Daily Life</p>
+            <p class="footer-copy">&copy; <span id="current-year"></span> Lanka Lift Solutions.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Set dynamic copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Translation Dictionary
+        const translations = {
+            'si': {
+                'main-title': '',
+                'hero-desc': 'එදිනෙදා ජීවිතයේදී වැදගත් වන හා ඵලදායීව ජීවිතය ගත කිරීමට උපකාරී වන මෙවලම් හා පහසුකම් එකම තැනකින් ලබාගත හැකිවන පරිදි මෙම Lanka Lift ඇප් එක නිර්මාණය වී තිබෙනවා.',
+                'free-note': 'Daily Essentials කාණ්ඩය සම්පූර්ණයෙන්ම නොමිලේ භාවිතා කළ හැකි අතර මෙහි සම්පූර්ණ සේවාව (Lanka Lift Pro) සක්‍රීය කළ යුතු වේ.',
+                'features-headline': 'Lanka Lift පහසුකම්',
+                'feat-cat-1': 'Daily Essentials',
+                'f1-1': 'දින දර්ශනය (නිවාඩු දින හා වැදගත් දින ඇතුළත් වේ.)',
+                'f1-2': 'පුවත්පත්',
+                'f1-3': 'කාලගුණ තොරතුරු',
+                'f1-4': 'රාහු කාලය',
+                'f1-5': 'ලොතරැයි ප්‍රතිඵල',
+                'f1-6': 'සිංහල Unicode පරිවර්තකය',
+                'feat-cat-2': 'Mobile & Internet',
+                'f2-1': 'ඩේටා පැකේජ',
+                'f2-2': 'සිම් කෝඩ්',
+                'f2-3': 'අන්තර්ජාල වේග පරීක්ෂකය',
+                'feat-cat-3': 'Entertainment',
+                'f3-1': 'සජීවී රූපවාහීනී නාලිකා',
+                'f3-2': 'සජීවි රේඩියෝ නාලිකා',
+                'pro-highlight': 'මෙම Lanka Lift ඇප් එක භාවිතා කරන ඔබට වෙළෙඳ දැන්වීම් වලින් තොරව මෙම යෙදවුම භාවිතා කළ හැකි වේ. ඔබට එදිනෙදා වැදගත් වන තවත් පහසුකම් රැසක් ඉදිරියේ දී මේ සඳහා අන්තර්ගත කීරීමට බලාපොරොත්තු වේ.',
+                'tab-prepaid': 'පෙර ගෙවුම් සේවා (Prepaid)',
+                'tab-postpaid': 'පසු ගෙවුම් සේවා (Postpaid)',
+                'price-title-pre': 'Lanka Lift Pro - පෙර ගෙවුම් සේවා',
+                'price-title-post': 'Lanka Lift Pro - පසු ගෙවුම් සේවා',
+                'price-desc': 'Lanka Lift සම්පූර්ණ සේවාව ලබා ගැනීම සඳහා පහත පරිදි Subscription සේවාව සක්‍රීය කළ යුතු වේ.',
+                'fee-label': 'ගාස්තුව',
+                'auto-renew': 'මින් ඕනෑම ආකාරයක් ඔස්සේ සේවාව සක්‍රීය කළ හැකි අතර දායක මුදල් ස්වයංක්‍රීයව නැවත අලුත් වේ.',
+                'unsub-info': 'මෙම Susbscription සේවාවෙන් ඉවත් වීමට අවශ්‍ය නම් ඇප් එකේ My account වෙත පිවිස Unsubscribe කර හෝ STOP LKL ලෙස සඳහන් කර 87757ට කෙටි පණිවිඩයක් එවීමෙන් පහසුවෙන්ම සේවාව අක්‍රීය කිරීමේ හැකියාව ඇත.',
+                'brand-name': 'Lanka Lift',
+                'brand-sub': 'Lift Your Daily Life'
+            },
+            'en': {
+                'main-title': '',
+                'hero-desc': 'The Lanka Lift app is designed to provide you with essential tools and facilities in one place, helping you lead a productive and efficient everyday life.',
+                'free-note': 'The Daily Essentials category is completely free to use. To access the full service, you need to activate Lanka Lift Pro.',
+                'features-headline': 'Lanka Lift Features',
+                'feat-cat-1': 'Daily Essentials',
+                'f1-1': 'Calendar (Includes Holidays & Important Dates)',
+                'f1-2': 'Newspapers',
+                'f1-3': 'Weather Information',
+                'f1-4': 'Rahu Kalaya (Inauspicious Times)',
+                'f1-5': 'Lottery Results',
+                'f1-6': 'Sinhala Unicode Converter',
+                'feat-cat-2': 'Mobile & Internet',
+                'f2-1': 'Data Packages',
+                'f2-2': 'SIM Codes',
+                'f2-3': 'Internet Speed Tester',
+                'feat-cat-3': 'Entertainment',
+                'f3-1': 'Live TV Channels',
+                'f3-2': 'Live Radio Channels',
+                'pro-highlight': 'Enjoy an ad-free experience while using the Lanka Lift app! We also look forward to adding many more useful daily features in the near future.',
+                'tab-prepaid': 'Prepaid Services',
+                'tab-postpaid': 'Postpaid Services',
+                'price-title-pre': 'Lanka Lift Pro - Prepaid Services',
+                'price-title-post': 'Lanka Lift Pro - Postpaid Services',
+                'price-desc': 'To obtain the full Lanka Lift service, the Subscription service must be activated as follows.',
+                'fee-label': 'Fee',
+                'auto-renew': 'You can activate the service via any of these methods, and the subscription will automatically renew.',
+                'unsub-info': 'If you wish to cancel this Subscription, you can easily deactivate the service by going to "My Account" in the app and selecting Unsubscribe, or by sending an SMS with the text STOP LKL to 87757.',
+                'brand-name': 'Lanka Lift',
+                'brand-sub': 'Lift Your Daily Life'
+            }
+        };
+
+        // Language Switcher Function
+        function setLanguage(lang) {
+            // Apply texts based on data-key
+            document.querySelectorAll('[data-key]').forEach(elem => {
+                const key = elem.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    elem.textContent = translations[lang][key];
+                }
+            });
+
+            // Handle active button styles
+            document.getElementById('btn-si').classList.remove('active');
+            document.getElementById('btn-en').classList.remove('active');
+            document.getElementById(`btn-${lang}`).classList.add('active');
+
+            // Handle body class for font switching (CSS logic applies fonts based on this)
+            if (lang === 'en') {
+                document.body.classList.add('lang-en');
+            } else {
+                document.body.classList.remove('lang-en');
+            }
+        }
+
+        // Tab Switcher Function
+        function openTab(evt, tabId) {
+            // Hide all tab content
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+
+            // Remove active class from all buttons
+            const tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+
+            // Show current tab and add active class to button
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
